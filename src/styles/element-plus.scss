@@ -1,0 +1,397 @@
+// Element Plus 样式定制
+
+// 布局
+.el-container {
+  height: 100%;
+}
+
+.el-header {
+  background-color: $bg-primary;
+  border-bottom: 1px solid $border-lighter;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.el-aside {
+  background-color: $bg-primary;
+  border-right: 1px solid $border-lighter;
+  transition: width 0.3s ease;
+  @include scrollbar;
+}
+
+.el-main {
+  background-color: $bg-secondary;
+  padding: 0;
+}
+
+// 菜单
+.el-menu {
+  border-right: none;
+
+  .el-menu-item,
+  .el-submenu__title {
+    height: 48px;
+    line-height: 48px;
+
+    &.is-active {
+      background-color: rgba($color-primary, 0.1);
+      color: $color-primary;
+    }
+
+    &:hover {
+      background-color: $bg-secondary;
+    }
+  }
+
+  .el-menu-item [class^="el-icon-"],
+  .el-submenu__title [class^="el-icon-"] {
+    font-size: 16px;
+  }
+}
+
+// 折叠菜单
+.el-menu--collapse {
+  width: $sidebar-collapsed-width;
+}
+
+// 按钮
+.el-button {
+  &.is-plain {
+    &:hover {
+      background-color: $bg-primary;
+      border-color: $color-primary;
+      color: $color-primary;
+    }
+  }
+
+  &.is-round {
+    border-radius: $border-radius-round;
+  }
+}
+
+// 表格
+.el-table {
+  background-color: $bg-primary;
+
+  .el-table__header-wrapper {
+    background-color: $bg-tertiary;
+  }
+
+  th.el-table__cell {
+    background-color: $bg-tertiary;
+    color: $text-primary;
+    font-weight: 600;
+    border-bottom: 1px solid $border-light;
+  }
+
+  td.el-table__cell {
+    border-bottom: 1px solid $border-lighter;
+  }
+
+  &.el-table--striped {
+    .el-table__body tr.el-table__row--striped td.el-table__cell {
+      background-color: $bg-secondary;
+    }
+  }
+
+  .el-table__body tr:hover > td.el-table__cell {
+    background-color: rgba($color-primary, 0.05);
+  }
+}
+
+// 表单
+.el-form {
+  .el-form-item {
+    margin-bottom: $spacing-lg;
+
+    .el-form-item__label {
+      color: $text-regular;
+      font-weight: 500;
+    }
+
+    .el-form-item__error {
+      color: $color-danger;
+    }
+  }
+
+  &.el-form--label-top {
+    .el-form-item__label {
+      padding-bottom: $spacing-xs;
+    }
+  }
+}
+
+// 输入框
+.el-input {
+  .el-input__wrapper {
+    border-radius: $border-radius-base;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: $color-primary;
+    }
+
+    &.is-focus {
+      border-color: $color-primary;
+      box-shadow: 0 0 0 2px rgba($color-primary, 0.2);
+    }
+  }
+
+  &.is-disabled {
+    .el-input__wrapper {
+      background-color: $bg-secondary;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// 选择器
+.el-select {
+  .el-input {
+    .el-input__wrapper {
+      cursor: pointer;
+    }
+  }
+}
+
+// 日期选择器
+.el-date-editor {
+  .el-input__wrapper {
+    width: 100%;
+  }
+}
+
+// 标签页
+.el-tabs {
+  .el-tabs__header {
+    margin: 0 0 $spacing-lg;
+  }
+
+  .el-tabs__nav-wrap::after {
+    background-color: $border-lighter;
+  }
+
+  .el-tabs__item {
+    color: $text-regular;
+    font-weight: 500;
+
+    &.is-active {
+      color: $color-primary;
+    }
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  .el-tabs__active-bar {
+    background-color: $color-primary;
+  }
+}
+
+// 卡片
+.el-card {
+  @include card;
+  border: 1px solid $border-lighter;
+
+  .el-card__header {
+    border-bottom: 1px solid $border-lighter;
+    background-color: $bg-tertiary;
+    padding: $spacing-lg;
+  }
+
+  .el-card__body {
+    padding: $spacing-lg;
+  }
+}
+
+// 抽屉
+.el-drawer {
+  .el-drawer__header {
+    margin-bottom: 0;
+    padding: $spacing-lg;
+    border-bottom: 1px solid $border-lighter;
+  }
+
+  .el-drawer__body {
+    padding: $spacing-lg;
+  }
+}
+
+// 对话框
+.el-dialog {
+  border-radius: $border-radius-large;
+
+  .el-dialog__header {
+    border-bottom: 1px solid $border-lighter;
+    padding: $spacing-lg;
+  }
+
+  .el-dialog__body {
+    padding: $spacing-lg;
+  }
+
+  .el-dialog__footer {
+    border-top: 1px solid $border-lighter;
+    padding: $spacing-lg;
+  }
+}
+
+// 消息提示
+.el-message {
+  border-radius: $border-radius-base;
+  box-shadow: $box-shadow-dark;
+
+  &.el-message--success {
+    background-color: rgba($color-success, 0.9);
+    border-color: $color-success;
+  }
+
+  &.el-message--warning {
+    background-color: rgba($color-warning, 0.9);
+    border-color: $color-warning;
+  }
+
+  &.el-message--error {
+    background-color: rgba($color-danger, 0.9);
+    border-color: $color-danger;
+  }
+
+  &.el-message--info {
+    background-color: rgba($color-info, 0.9);
+    border-color: $color-info;
+  }
+}
+
+// 标签
+.el-tag {
+  border-radius: $border-radius-small;
+  border: none;
+
+  &.el-tag--success {
+    background-color: rgba($color-success, 0.1);
+    color: $color-success;
+  }
+
+  &.el-tag--warning {
+    background-color: rgba($color-warning, 0.1);
+    color: $color-warning;
+  }
+
+  &.el-tag--danger {
+    background-color: rgba($color-danger, 0.1);
+    color: $color-danger;
+  }
+
+  &.el-tag--info {
+    background-color: rgba($color-info, 0.1);
+    color: $color-info;
+  }
+}
+
+// 分页
+.el-pagination {
+  .el-pager li {
+    border-radius: $border-radius-base;
+    margin: 0 2px;
+
+    &.is-active {
+      background-color: $color-primary;
+      color: $bg-primary;
+    }
+  }
+
+  .btn-prev,
+  .btn-next {
+    border-radius: $border-radius-base;
+  }
+}
+
+// 上传
+.el-upload {
+  &.el-upload--text {
+    border: 2px dashed $border-base;
+    border-radius: $border-radius-base;
+    width: 100%;
+    padding: $spacing-xl;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: $color-primary;
+    }
+  }
+}
+
+// 进度条
+.el-progress {
+  .el-progress-bar__outer {
+    border-radius: $border-radius-round;
+  }
+
+  .el-progress-bar__inner {
+    border-radius: $border-radius-round;
+  }
+}
+
+// 骨架屏
+.el-skeleton {
+  .el-skeleton__item {
+    background: linear-gradient(
+      90deg,
+      $bg-secondary 25%,
+      $border-lighter 37%,
+      $bg-secondary 63%
+    );
+    background-size: 400% 100%;
+    animation: el-skeleton-loading 1.4s ease infinite;
+  }
+}
+
+@keyframes el-skeleton-loading {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+// 树形控件
+.el-tree {
+  background-color: transparent;
+
+  .el-tree-node__content {
+    height: 32px;
+    padding-left: 10px;
+
+    &:hover {
+      background-color: $bg-secondary;
+    }
+  }
+
+  .el-tree-node.is-current > .el-tree-node__content {
+    background-color: rgba($color-primary, 0.1);
+    color: $color-primary;
+  }
+}
+
+// 面包屑
+.el-breadcrumb {
+  .el-breadcrumb__item {
+    .el-breadcrumb__inner {
+      color: $text-secondary;
+
+      &:hover {
+        color: $color-primary;
+      }
+    }
+
+    &:last-child {
+      .el-breadcrumb__inner {
+        color: $text-primary;
+        font-weight: 500;
+      }
+    }
+  }
+}

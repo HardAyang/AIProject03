@@ -1,0 +1,366 @@
+// 通用样式
+
+// 页面容器
+.page-container {
+  padding: $spacing-lg;
+  min-height: calc(100vh - #{$header-height});
+}
+
+// 页面标题
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-xl;
+
+  .page-title {
+    font-size: $font-size-extra-large;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  .page-actions {
+    display: flex;
+    gap: $spacing-md;
+  }
+}
+
+// 卡片容器
+.card-container {
+  @include card;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-lg;
+}
+
+// 表单样式
+.form-container {
+  max-width: 600px;
+  margin: 0 auto;
+
+  .form-footer {
+    text-align: center;
+    margin-top: $spacing-xl;
+
+    .el-form-item {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// 搜索表单
+.search-form {
+  @include card;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-lg;
+
+  .search-form-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+    align-items: end;
+  }
+
+  .search-form-actions {
+    display: flex;
+    gap: $spacing-sm;
+    margin-left: auto;
+  }
+}
+
+// 表格工具栏
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+
+  .table-toolbar-left {
+    display: flex;
+    gap: $spacing-md;
+    align-items: center;
+  }
+
+  .table-toolbar-right {
+    display: flex;
+    gap: $spacing-md;
+    align-items: center;
+  }
+}
+
+// 状态标签
+.status-tag {
+  &--pending {
+    @include status-tag($color-warning);
+  }
+
+  &--processing {
+    @include status-tag($color-primary);
+  }
+
+  &--completed {
+    @include status-tag($color-success);
+  }
+
+  &--failed {
+    @include status-tag($color-danger);
+  }
+
+  &--cancelled {
+    @include status-tag($color-info);
+  }
+}
+
+// 统计卡片
+.stat-card {
+  @include card;
+  padding: $spacing-lg;
+  text-align: center;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  .stat-icon {
+    font-size: 32px;
+    margin-bottom: $spacing-md;
+  }
+
+  .stat-value {
+    font-size: $font-size-extra-large;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: $spacing-xs;
+  }
+
+  .stat-label {
+    color: $text-secondary;
+    font-size: $font-size-small;
+  }
+}
+
+// 空状态
+.empty-state {
+  padding: $spacing-xxl;
+  text-align: center;
+  color: $text-secondary;
+
+  .empty-icon {
+    font-size: 64px;
+    margin-bottom: $spacing-lg;
+    color: $border-base;
+  }
+
+  .empty-text {
+    font-size: $font-size-medium;
+    margin-bottom: $spacing-md;
+  }
+
+  .empty-description {
+    font-size: $font-size-small;
+    color: $text-placeholder;
+  }
+}
+
+// 加载状态
+.loading-container {
+  @include flex-center;
+  min-height: 200px;
+  color: $text-secondary;
+}
+
+// 错误状态
+.error-state {
+  @include flex-center;
+  flex-direction: column;
+  min-height: 200px;
+  color: $color-danger;
+
+  .error-icon {
+    font-size: 48px;
+    margin-bottom: $spacing-md;
+  }
+
+  .error-message {
+    font-size: $font-size-medium;
+    margin-bottom: $spacing-sm;
+  }
+
+  .error-description {
+    font-size: $font-size-small;
+    color: $text-secondary;
+  }
+}
+
+// 文件上传区域
+.upload-area {
+  border: 2px dashed $border-base;
+  border-radius: $border-radius-base;
+  padding: $spacing-xl;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  &:hover,
+  &.is-dragover {
+    border-color: $color-primary;
+    background-color: rgba($color-primary, 0.05);
+  }
+
+  .upload-icon {
+    font-size: 48px;
+    color: $text-placeholder;
+    margin-bottom: $spacing-md;
+  }
+
+  .upload-text {
+    color: $text-regular;
+    margin-bottom: $spacing-xs;
+  }
+
+  .upload-hint {
+    font-size: $font-size-small;
+    color: $text-placeholder;
+  }
+}
+
+// 操作按钮组
+.action-buttons {
+  display: flex;
+  gap: $spacing-xs;
+
+  .el-button {
+    padding: $spacing-xs $spacing-sm;
+  }
+}
+
+// 标签组
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+}
+
+// 时间线
+.timeline-item {
+  position: relative;
+  padding-left: $spacing-xl;
+
+  &:not(:last-child) {
+    padding-bottom: $spacing-lg;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 20px;
+    bottom: -16px;
+    width: 1px;
+    background-color: $border-light;
+  }
+
+  &:last-child::before {
+    display: none;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid $color-primary;
+    background-color: $bg-primary;
+  }
+
+  .timeline-content {
+    .timeline-time {
+      font-size: $font-size-small;
+      color: $text-secondary;
+      margin-bottom: $spacing-xs;
+    }
+
+    .timeline-title {
+      font-weight: 500;
+      margin-bottom: $spacing-xs;
+    }
+
+    .timeline-description {
+      color: $text-regular;
+    }
+  }
+}
+
+// Element Plus 组件样式修复
+// 修复提示框颜色冲突问题
+.el-message {
+  background-color: #fff !important;
+  border: 1px solid #e4e7ed !important;
+  color: #606266 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+
+  &.el-message--success {
+    background-color: #f0f9ff !important;
+    border-color: #67c23a !important;
+    color: #67c23a !important;
+
+    .el-message__icon {
+      color: #67c23a !important;
+    }
+  }
+
+  &.el-message--warning {
+    background-color: #fdf6ec !important;
+    border-color: #e6a23c !important;
+    color: #e6a23c !important;
+
+    .el-message__icon {
+      color: #e6a23c !important;
+    }
+  }
+
+  &.el-message--error {
+    background-color: #fef0f0 !important;
+    border-color: #f56c6c !important;
+    color: #f56c6c !important;
+
+    .el-message__icon {
+      color: #f56c6c !important;
+    }
+  }
+
+  &.el-message--info {
+    background-color: #f4f4f5 !important;
+    border-color: #909399 !important;
+    color: #909399 !important;
+
+    .el-message__icon {
+      color: #909399 !important;
+    }
+  }
+
+  .el-message__content {
+    color: inherit !important;
+  }
+}
+
+// 修复确认框样式
+.el-message-box {
+  background-color: #fff !important;
+
+  .el-message-box__header {
+    .el-message-box__title {
+      color: #303133 !important;
+    }
+  }
+
+  .el-message-box__content {
+    color: #606266 !important;
+  }
+
+  .el-message-box__message {
+    color: #606266 !important;
+  }
+}
